@@ -1,0 +1,23 @@
+name: validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Préparer DuskBot (commit fixé)
+        run: |
+          git clone https://github.com/DuskBotAI/duskbot .duskbot
+          git -C .duskbot checkout 665a46fe67fd30f995d1787c805604692ff74c92
+          cd .duskbot && pnpm install --frozen-lockfile --ignore-scripts
+      - run: node --test scripts/validate.test.ts
+      - run: node scripts/validate.ts
