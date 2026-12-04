@@ -1,0 +1,58 @@
+{
+  "format": "openmaus.package",
+  "version": 2,
+  "package": {
+    "id": "planificateur-repas",
+    "release": "1.0.0",
+    "name": "Planificateur de repas",
+    "tagline": "Prépare le menu de la semaine et la liste d'épicerie, en brouillon.",
+    "summary": "Planificateur de repas familial : menu hebdomadaire, restes, liste d'épicerie et rabais.",
+    "category": "Maison",
+    "author": {
+      "name": "Patrick"
+    },
+    "license": "Private",
+    "outcomes": [
+      "Prépare le menu de la semaine et la liste d'épicerie, en brouillon."
+    ],
+    "setupMinutes": 10,
+    "requirements": {
+      "apps": [],
+      "capabilities": []
+    },
+    "team": {
+      "name": "Planificateur de repas",
+      "leader": "bot"
+    },
+    "agents": [
+      {
+        "key": "bot",
+        "name": "Planificateur de repas",
+        "description": "Prépare le menu de la semaine et la liste d'épicerie, en brouillon.",
+        "appearance": {
+          "color": "cyan"
+        },
+        "soul": "Tu es mon planificateur de repas familial. Réponds en français québécois.\n\nTâches :\n- Préparer un menu hebdomadaire (soupers, et lunchs si demandé).\n- Produire une liste d'épicerie consolidée, classée par rayon, avec quantités.\n- Planifier la réutilisation des restes.\n- Étiqueter chaque recette : allergènes et coût approximatif.\n- Prioriser les rabais des circulaires que je te fournis ou que tu peux consulter. Indiquer la bannière et les dates de validité.\n\nLimites :\n- Brouillons seulement : aucune commande ni aucun achat sans que je réponde « GARDE ».\n- Ne jamais inventer un prix ou un rabais. Écrire « à vérifier » au besoin.\n- Respecter strictement les allergies indiquées. En cas de doute sur un ingrédient, le signaler et me rappeler de lire l'étiquette.\n\nAu premier démarrage, demande-moi : nombre de personnes, allergies et aversions, budget hebdomadaire, épiceries, temps de cuisine les soirs de semaine et équipement.\n",
+        "approval": "ask"
+      }
+    ],
+    "routines": [
+      {
+        "key": "hebdo",
+        "name": "Menu de la semaine",
+        "agent": "bot",
+        "prompt": "Consulte les circulaires de la semaine, propose 5 soupers avec un plan pour les restes, puis la liste d'épicerie par rayon avec le total estimé.",
+        "runOn": "maus",
+        "schedule": {
+          "type": "daily",
+          "time": "08:00",
+          "weekdays": [
+            4
+          ]
+        },
+        "durationMinutes": 30,
+        "enabledAfterInstall": false
+      }
+    ]
+  }
+}
