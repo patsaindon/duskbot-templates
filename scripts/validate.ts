@@ -3,6 +3,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+/** Mots de passe et NIP écrits en clair, que le détecteur de DuskBot ne vise pas. Détection partielle. */
+const PASSWORD = /(mot de passe|password|mdp)\s*[:=]\s*\S+|\bnip\b\s*[:=]?\s*\d{4,}/i;
+
 async function duskbot(): Promise<any> {
   const dir = resolve(process.env.DUSKBOT_DIR ?? ".duskbot");
   return import(pathToFileURL(join(dir, "shared", "package-format.ts")).href);
@@ -17,7 +20,7 @@ function repoRules(path: string, raw: any): string[] {
   if (raw?.version !== 2) errors.push("version : doit être 2");
   const agents: any[] = Array.isArray(pkg.agents) ? pkg.agents : [];
   if (agents.length !== 1) errors.push("un seul bot par fichier");
-  else if (pkg.team?.leader !== agents[0]?.key) errors.push("team.leader : doit être la clé du bot");
+  if (pkg.team?.leader !== undefined) errors.push("team.leader : interdit (le bot pourrait devenir Chief of Staff)");
   if (agents.some((agent) => agent?.approval !== "ask")) errors.push("approval : doit être « ask »");
   if (pkg.connections !== undefined || agents.some((agent) => agent?.connections !== undefined)) errors.push("connections : interdit");
   if (pkg.presets !== undefined || agents.some((agent) => agent?.seed !== undefined)) errors.push("seed et presets : interdits");
@@ -28,21 +31,29 @@ function repoRules(path: string, raw: any): string[] {
 
 export async function validateFile(path: string): Promise<string[]> {
   const { parsePackageDocument, packageSecretFindings } = await duskbot();
+  const { redactSecretsInText } = await import(pathToFileURL(join(resolve(process.env.DUSKBOT_DIR ?? ".duskbot"), "shared", "redact.ts")).href);
   let raw: unknown;
+  let text = "";
   try {
-    raw = JSON.parse(readFileSync(path, "utf8"));
+    text = readFileSync(path, "utf8");
+    raw = JSON.parse(text);
   } catch {
     // Le message de JSON.parse cite le contenu : on ne le répète pas.
     return [`${path} : JSON illisible ou fichier absent`];
   }
   const errors = repoRules(path, raw);
+  // Le texte brut couvre aussi les champs inconnus et les clés en double, que le lecteur retire.
+  if (redactSecretsInText(text) !== text || PASSWORD.test(text)) errors.push("secret possible dans le fichier");
   try {
     const document = parsePackageDocument(raw, { trust: "file" });
     for (const part of packageSecretFindings(document)) errors.push(`secret possible dans : ${part}`);
   } catch (error) {
     errors.push(`format DuskBot : ${(error as Error).message}`);
   }
-  return errors.map((message) => `${path} : ${message}`);
+  return errors.map((message) => {
+    const safe = redactSecretsInText(message);
+    return `${path} : ${safe === message ? message : "secret possible (message masqué)"}`;
+  });
 }
 
 export async function validateAll(root: string): Promise<string[]> {

@@ -11,7 +11,7 @@ const base = (slug = "demo") => ({
   package: {
     id: slug, release: "1.0.0", name: "Démo", tagline: "Un bot de démonstration.", summary: "Démo.",
     category: "Maison", author: { name: "Patrick" }, license: "Private", outcomes: ["Une démo."], setupMinutes: 5, requirements: { apps: [], capabilities: [] },
-    team: { name: "Démo", leader: "bot" },
+    team: { name: "Démo" },
     agents: [{ key: "bot", name: "Démo", appearance: { color: "green" }, soul: "Réponds en français.\n", approval: "ask" }],
     routines: [{ key: "hebdo", name: "Hebdo", agent: "bot", prompt: "Fais le point.", runOn: "maus",
       schedule: { type: "daily", time: "08:00", weekdays: [1] }, durationMinutes: 30, enabledAfterInstall: false }],
@@ -71,3 +71,28 @@ for (const [name, change, expected] of rules) {
     assert.match((await validateFile(write(root(), "demo", doc))).join(), expected);
   });
 }
+
+const key = "sk-ant-api03-" + "ab1".repeat(14);
+const hidden: Array<[string, (p: Record<string, any>) => void]> = [
+  ["secret in unknown field", (p) => { p.agents[0].apiKey = key; }],
+  ["secret echoed by parser error", (p) => { p.routines[0].agent = key; }],
+  ["secret used as agent key", (p) => { p.agents[0].key = key; p.agents[0].soul = `clé ${key}`; p.routines[0].agent = key; }],
+  ["french password assignment", (p) => { p.agents[0].soul = "Mot de passe : Hunter2!xyz"; }],
+  ["password assignment", (p) => { p.agents[0].soul = "password=Hunter2!xyz"; }],
+  ["pin", (p) => { p.agents[0].soul = "NIP 4821"; }],
+];
+for (const [name, change] of hidden) {
+  test(`${name} fails without echo`, async () => {
+    const doc = base();
+    change(doc.package);
+    const errors = (await validateFile(write(root(), "demo", doc))).join("\n");
+    assert.match(errors, /secret/i);
+    assert.ok(!errors.includes(key) && !errors.includes("Hunter2") && !errors.includes("4821"));
+  });
+}
+
+test("team leader fails", async () => {
+  const doc = base();
+  (doc.package.team as any).leader = "bot";
+  assert.match((await validateFile(write(root(), "demo", doc))).join(), /team\.leader/);
+});

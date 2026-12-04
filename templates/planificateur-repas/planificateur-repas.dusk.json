@@ -21,8 +21,7 @@
       "capabilities": []
     },
     "team": {
-      "name": "Planificateur de repas",
-      "leader": "bot"
+      "name": "Planificateur de repas"
     },
     "agents": [
       {

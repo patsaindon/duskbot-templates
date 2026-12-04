@@ -9,6 +9,8 @@ Bots prêts à importer dans DuskBot (**Templates → Import**). Ce sont des ada
 | [Budget familial](templates/budget-familial/README.md) | Argent | non testé | [télécharger](templates/budget-familial/budget-familial.dusk.json) |
 | [Planificateur de repas](templates/planificateur-repas/README.md) | Maison | non testé | [télécharger](templates/planificateur-repas/planificateur-repas.dusk.json) |
 
+La validation détecte les clés connues et certains mots de passe écrits en clair, mais pas tout. Relisez un template avant de le publier.
+
 ## Valider localement (Node 24, pnpm 10.33.0)
 ```sh
 git clone https://github.com/DuskBotAI/duskbot .duskbot

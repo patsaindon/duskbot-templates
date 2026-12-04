@@ -12,7 +12,7 @@
 
 ## Global Constraints
 - DuskBot fixé à `665a46fe67fd30f995d1787c805604692ff74c92` ; aucun code copié dans le dépôt.
-- Format `openmaus.package`, version 2 ; un bot par fichier ; `team.leader` = clé du bot.
+- Format `openmaus.package`, version 2 ; un bot par fichier ; aucun `team.leader` (révisé à la relecture).
 - Chemin : `templates/<slug>/<slug>.dusk.json` et `package.id` = `<slug>`.
 - `approval: "ask"`, `enabledAfterInstall: false` ; aucun `connections`, `seed`, ni valeur personnelle.
 - Textes en français québécois ; chaque bot est présenté comme une adaptation, non l'original.

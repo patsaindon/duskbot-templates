@@ -41,7 +41,7 @@ scripts/validate.ts
 docs/superpowers/specs/
 ```
 
-**Format.** `openmaus.package`, version 2, validé par le schéma dans `shared/package-format.ts` de DuskBot. Un bot par fichier, instructions en français québécois dans `soul`.
+**Format.** `openmaus.package`, version 2, validé par le schéma dans `shared/package-format.ts` de DuskBot. Un bot par fichier, sans `team.leader` (sinon le bot peut devenir Chief of Staff), la détection des mots de passe en clair restant partielle, instructions en français québécois dans `soul`.
 
 **Premiers templates.** `budget-familial` et `planificateur-repas`, rédigés à partir de nos versions.
 
