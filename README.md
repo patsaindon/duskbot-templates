@@ -9,6 +9,7 @@ Bots prêts à importer dans DuskBot (**Templates → Import**). Ce sont des ada
 | [Budget familial](templates/budget-familial/README.md) | Argent | non testé | [télécharger](templates/budget-familial/budget-familial.dusk.json) |
 | [Planificateur de repas](templates/planificateur-repas/README.md) | Maison | non testé | [télécharger](templates/planificateur-repas/planificateur-repas.dusk.json) |
 | [Assistant Gmail](templates/assistant-gmail/README.md) | Productivité | non testé | [télécharger](templates/assistant-gmail/assistant-gmail.dusk.json) |
+| [Concepteur de bots](templates/concepteur-de-bots/README.md) | Productivité | non testé | [télécharger](templates/concepteur-de-bots/concepteur-de-bots.dusk.json) |
 | [Éclaireur de marché](templates/trading-factice-eclaireur/README.md) | Argent (simulation) | non testé | [télécharger](templates/trading-factice-eclaireur/trading-factice-eclaireur.dusk.json) |
 | [Éclaireur Kraken (crypto)](templates/trading-factice-eclaireur-kraken/README.md) | Argent (simulation) | non testé | [télécharger](templates/trading-factice-eclaireur-kraken/trading-factice-eclaireur-kraken.dusk.json) |
 | [Gardien du risque](templates/trading-factice-risque/README.md) | Argent (simulation) | non testé | [télécharger](templates/trading-factice-risque/trading-factice-risque.dusk.json) |
